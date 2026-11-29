@@ -3,6 +3,7 @@
 #include "world/vehiculos.h"
 #include "world/escombros.h"
 #include "world/misiones.h"
+#include "world/historia.h"
 #include "engine/cubo.h"
 #include "player/personaje.h"
 #include "ui/dialogo.h"
@@ -70,6 +71,7 @@ static const Rol ROLES[] = {
 static const char *NOMBRES[] = { "Marta", "Luis", "Sofía", "Pedro", "Camila", "Diego", "Lucía", "Mateo", "Valeria", "Andrés", "Elena", "Tomás",
                                  "Paula", "Hugo", "Rosa", "Bruno", "Inés", "Óscar", "Nora", "Iván", "Julia", "Raúl", "Ana", "Sergio" };
 #define N_NOMBRES ((int)(sizeof(NOMBRES) / sizeof(NOMBRES[0])))
+static const char *const NOMBRES_HISTORIA[3] = { "Mara Solís", "Nico Reyes", "Vera Cruz" };
 
 static const unsigned CAMISAS[N_VAR]   = { 0x3aa655, 0x8a3fc0, 0xe8742a, 0x19a7b8, 0xf2f2f2, 0xc2185b, 0x455a64, 0xd9b23a };
 static const unsigned PANTALON[N_VAR]  = { 0x30343a, 0x2f62c9, 0x5a3a22, 0x30343a, 0x6b4a8a, 0x30343a, 0x8a8a8f, 0x3b5c8a };
@@ -102,7 +104,7 @@ void npcs_iniciar(float cx, float cz) {
         n->x = n->casa_x = x; n->z = n->casa_z = z;
         n->dir = (float)(azar() % 360); n->ang = n->dir;
         n->rol = n_npc % N_ROLES; n->variante = (int)(azar() % N_VAR);
-        n->nombre = NOMBRES[n_npc % N_NOMBRES];
+        n->nombre = n_npc < 3 ? NOMBRES_HISTORIA[n_npc] : NOMBRES[n_npc % N_NOMBRES];
         n->espera = (int)(azar() % 120);
         n_npc++;
     }
@@ -124,6 +126,7 @@ static int libre(int i, float x, float z) {
 void npcs_actualizar(float px, float pz) {
     for (int i = 0; i < n_npc; i++) {
         Npc *n = &npcs[i];
+        if (i < 3) { n->tiempo += 1.0f / 60.0f; continue; } // personajes de historia: permanecen en su sitio
         if (n->muerto) {                                              // destruido: reaparece en su casa
             if (--n->muerto == 0) { n->x = n->casa_x; n->z = n->casa_z; n->vel = 0.0f; n->hablando = 0; n->espera = 30; }
             continue;
@@ -184,7 +187,7 @@ void npcs_dibujar(float px, float pz) {
         if (fabsf(n->x - px) > 60.0f || fabsf(n->z - pz) > 60.0f) continue;
 #endif
         personaje_dibujar(&var[n->variante], n->x, n->z, n->ang, n->vel, n->fase, n->tiempo, 0.0f);
-        if (npc_da_mision(i) && !mision_activa() && !n->hablando) {          // cubito amarillo flotando: ofrece una misión
+        if ((historia_npc_objetivo(i) || (i >= 3 && npc_da_mision(i) && !mision_activa())) && !n->hablando) {          // cubito amarillo flotando: ofrece una misión
             cubo_activar();
             caja(n->x, 3.3f + sinf(n->tiempo * 3.0f) * 0.15f, n->z, 0.35f, 0.35f, 0.35f, 1.0f, 0.85f, 0.1f);
         }
@@ -208,6 +211,7 @@ void npc_hablar(int n, float px, float pz) {
     Npc *p = &npcs[n];
     p->hablando = 1;
     p->ang = atan2f(px - p->x, pz - p->z) * 57.29578f;      // mira al jugador
+    if (historia_npc_hablar(n, px, pz)) return;
     const Rol *r = &ROLES[p->rol];
     const char *const *tanda = r->tanda[p->visitas % 3];
     int cuantas = 0;
@@ -219,4 +223,10 @@ void npc_hablar(int n, float px, float pz) {
 
 void npc_soltar(int n) { npcs[n].hablando = 0; npcs[n].espera = 30; }
 
-int npc_da_mision(int n) { return n % 3 == 0; }
+int npc_historia_pos(int rol, float *x, float *z) {
+    if (rol < 0 || rol >= 3 || rol >= n_npc || !x || !z) return 0;
+    *x = npcs[rol].x; *z = npcs[rol].z;
+    return 1;
+}
+
+int npc_da_mision(int n) { return n >= 3 && n % 3 == 0; }

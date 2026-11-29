@@ -84,6 +84,7 @@ static void brick_renderer_exit(void){brick3ds_compat_exit();if(brick_bottom)C3D
 #include "world/escombros.h"
 #include "world/reloj.h"
 #include "world/misiones.h"
+#include "world/historia.h"
 #include "ui/minimapa.h"
 #include "world/interior.h"
 #include "world/lugares.h"
@@ -149,6 +150,7 @@ int main(void) {
     camara.alto = 8.0f;
     vehiculos_iniciar(jugador.x, jugador.z);
     npcs_iniciar(jugador.x, jugador.z);
+    historia_iniciar();
     int en_carro = -1;
     int hablando = -1;
     int oferta = 0;                        // 1 mientras un NPC ofrece una misión
@@ -257,6 +259,7 @@ int main(void) {
         escombros_actualizar();
         reloj_actualizar();
         mision_actualizar(en_carro >= 0 ? jugador.x : jugador.x, jugador.z, en_carro >= 0);
+        historia_actualizar(jugador.x, jugador.z, en_carro >= 0);
         vehiculos_ia(jugador.x, jugador.z, en_carro);
         vehiculos_pasivos(en_carro >= 0 ? en_carro : (anim > 0 ? anim_n : -1));
         if (en_carro < 0) camara.sin_choque = 0;
@@ -281,7 +284,7 @@ int main(void) {
             if (hablando >= 0) {
                 jugador_actualizar(&jugador, 0, 0, camara.giro, 0, 0);
                 if (dialogo_actualizar((nuevos & (SCE_CTRL_CROSS | SCE_CTRL_CIRCLE)) != 0)) {
-                    if (npc_da_mision(hablando) && !mision_activa() && mision_preparar(jugador.x, jugador.z)) oferta = 1;
+                    if (!historia_dialogo_cerrado(hablando) && npc_da_mision(hablando) && !mision_activa() && mision_preparar(jugador.x, jugador.z)) oferta = 1;
                     npc_soltar(hablando); hablando = -1;
                 }
             } else if (oferta) {
@@ -383,6 +386,8 @@ int main(void) {
         // 3) Arriba: solo el filtro de noche y el fundido
         ui_inicio();
         reloj_filtro();                                       // noche / atardecer
+        historia_dibujar_apagon();
+        historia_dibujar_hud();
         if (fund > 0) ui_rect(0, 0, 960, 544, (unsigned)(fund * 255 / 14));
         ui_fin();
 

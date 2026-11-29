@@ -24,6 +24,7 @@
 #include "world/escombros.h"
 #include "world/reloj.h"
 #include "world/misiones.h"
+#include "world/historia.h"
 #include "ui/minimapa.h"
 #include "world/interior.h"
 #include "world/lugares.h"
@@ -48,6 +49,7 @@ int main(void) {
     camara_iniciar(&camara);
     vehiculos_iniciar(jugador.x, jugador.z);
     npcs_iniciar(jugador.x, jugador.z);
+    historia_iniciar();
     int en_carro = -1;
     int hablando = -1;
     int oferta = 0;                        // 1 mientras un NPC ofrece una misión
@@ -140,6 +142,7 @@ int main(void) {
         escombros_actualizar();
         reloj_actualizar();
         mision_actualizar(en_carro >= 0 ? jugador.x : jugador.x, jugador.z, en_carro >= 0);
+        historia_actualizar(jugador.x, jugador.z, en_carro >= 0);
         vehiculos_ia(jugador.x, jugador.z, en_carro);
         vehiculos_pasivos(en_carro >= 0 ? en_carro : (anim > 0 ? anim_n : -1));
         if (en_carro < 0) camara.sin_choque = 0;
@@ -164,7 +167,7 @@ int main(void) {
             if (hablando >= 0) {
                 jugador_actualizar(&jugador, 0, 0, camara.giro, 0, 0);
                 if (dialogo_actualizar((nuevos & (SCE_CTRL_CROSS | SCE_CTRL_CIRCLE)) != 0)) {
-                    if (npc_da_mision(hablando) && !mision_activa() && mision_preparar(jugador.x, jugador.z)) oferta = 1;
+                    if (!historia_dialogo_cerrado(hablando) && npc_da_mision(hablando) && !mision_activa() && mision_preparar(jugador.x, jugador.z)) oferta = 1;
                     npc_soltar(hablando); hablando = -1;
                 }
             } else if (oferta) {
@@ -264,11 +267,13 @@ int main(void) {
         // 3) Interfaz 2D
         ui_inicio();
         reloj_filtro();                                       // noche / atardecer
+        historia_dibujar_apagon();
         { float mx2 = fx, mz2 = fz; (void)mx2; (void)mz2;
           { float mkx = 0, mkz = 0; int hm = mision_marca(&mkx, &mkz); minimapa_dibujar(fx, fz, en_carro >= 0 ? 0.0f : jugador.angulo, hm, mkx, mkz); }
           char hh[16]; int h = (int)reloj_hora(), mi = (int)((reloj_hora() - h) * 60.0f); snprintf(hh, sizeof(hh), "%02d:%02d", h, mi);
           ui_rect(14, 14, 88, 30, 0x000000B4); ui_texto(22, 20, 1, hh, 0xFFFFFFFF); }
         mision_dibujar_hud();
+        historia_dibujar_hud();
         if (oferta) {
             char ln[4][96]; int nl = ui_partir(mision_oferta(), 1, 640, ln, 4);
             ui_rect(150, 380, 660, 30 + nl * 22 + 34, 0x000000D0);

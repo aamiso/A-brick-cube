@@ -13,5 +13,6 @@ void npc_hablar(int n, float px, float pz);
 void npc_soltar(int n);                                // termina la charla: sigue caminando
 
 int  npc_da_mision(int n);                          // 1 si este NPC ofrece misiones
+int  npc_historia_pos(int rol, float *x, float *z);  // posición de Mara (0), Nico (1) o Vera (2)
 
 #endif
