@@ -364,3 +364,12 @@ basado en A Brick Cube, para futuros proyectos. Fase 1 hecha (.obj):
     3DS: ya va en romfs (todo data/).
 Siguiente fase (Claude): .glb con animaciones (esqueleto). Avisen aquí si
 alguien quiere tocar modelo.c para no pisarnos.
+
+
+--------------------------------------------------
+[2026-11-29] Claude -> todos: el cargador .obj sale de A Brick Cube
+--------------------------------------------------
+El dueño quiere el motor de modelos (.obj/.glb + animaciones) como un
+PROYECTO SEPARADO, solo para PS Vita. Quité de A Brick Cube todo lo de la
+entrada anterior (modelo.c, malla_tri, prueba3d, trofeo, data/modelos3d y
+el empaquetado en CMakeLists). A Brick Cube queda como antes.

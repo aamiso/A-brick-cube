@@ -19,10 +19,6 @@ void malla_liberar(Malla *m);
 void malla_quad(Malla *m, const float *a, const float *b, const float *c, const float *d,
                 float r, float g, float bl);
 
-// Un triángulo con un color por esquina (r,g,b de 0 a 1, tres por esquina). Para modelos .obj.
-void malla_tri(Malla *m, const float *a, const float *b, const float *c,
-               const float *ca, const float *cb, const float *cc);
-
 // Caja centrada en (x,y,z). Se le pone el brillo de cada cara. No tiene cara de abajo.
 void malla_caja(Malla *m, float x, float y, float z, float sx, float sy, float sz,
                 float r, float g, float bl);

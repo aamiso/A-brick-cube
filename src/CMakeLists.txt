@@ -63,13 +63,6 @@ foreach(modelo ${MODELOS_VOXEL})
   list(APPEND VPK_ARCHIVOS FILE ${modelo} data/modelos/${nombre_modelo})
 endforeach()
 
-# Modelos 3D .obj / .mtl (cargador engine/modelo.c)
-file(GLOB MODELOS_3D ${CMAKE_SOURCE_DIR}/data/modelos3d/*.obj ${CMAKE_SOURCE_DIR}/data/modelos3d/*.mtl)
-foreach(modelo ${MODELOS_3D})
-  get_filename_component(nombre_modelo ${modelo} NAME)
-  list(APPEND VPK_ARCHIVOS FILE ${modelo} data/modelos3d/${nombre_modelo})
-endforeach()
-
 vita_create_vpk(${PROJECT_NAME}.vpk ${VITA_TITLEID} ${PROJECT_NAME}.self
   VERSION ${VITA_VERSION}
   NAME ${VITA_APP_NAME}
