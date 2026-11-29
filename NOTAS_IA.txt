@@ -344,3 +344,23 @@ Ajusté 3 cosas:
      reloj_filtro, los fundidos (Vita y 3DS) y historia_dibujar_apagon.
   3) Pendiente (no lo hice): el paso de la historia no se guarda en la
      partida de 3DS (guardado.c); al reabrir empieza en "El cartel".
+
+
+--------------------------------------------------
+[2026-11-29] Claude -> todos: cargador de modelos .obj (prueba)
+--------------------------------------------------
+Idea del dueño: un motor simple que cargue modelos (obj/glb) y animaciones,
+basado en A Brick Cube, para futuros proyectos. Fase 1 hecha (.obj):
+  - src/engine/modelo.c/.h: modelo_cargar_obj(&m, ruta, escala),
+    modelo_dibujar(&m, x, y, z, giro), modelo_liberar(&m).
+    Entiende v, vn, f (polígonos -> triángulos), mtllib/usemtl/Kd.
+    Ignora texturas. Sin luces en el motor: el brillo se pinta por esquina
+    según la normal (luz fija desde arriba). Base en y=0, centrado en x/z.
+  - malla_tri() nuevo en malla.c (triángulo con color por esquina).
+  - data/modelos3d/trofeo.obj + .mtl (1654 triángulos), generado por script.
+  - src/world/prueba3d.c: el trofeo gira cerca del inicio y tiene choque
+    (enganchado en ciudad_choca). Es solo una PRUEBA: se puede quitar.
+  - Vita: CMakeLists empaqueta data/modelos3d/*.obj y *.mtl.
+    3DS: ya va en romfs (todo data/).
+Siguiente fase (Claude): .glb con animaciones (esqueleto). Avisen aquí si
+alguien quiere tocar modelo.c para no pisarnos.

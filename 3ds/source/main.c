@@ -85,6 +85,7 @@ static void brick_renderer_exit(void){brick3ds_compat_exit();if(brick_bottom)C3D
 #include "world/reloj.h"
 #include "world/misiones.h"
 #include "world/historia.h"
+#include "world/prueba3d.h"
 #include "ui/minimapa.h"
 #include "world/interior.h"
 #include "world/lugares.h"
@@ -151,6 +152,7 @@ int main(void) {
     vehiculos_iniciar(jugador.x, jugador.z);
     npcs_iniciar(jugador.x, jugador.z);
     historia_iniciar();
+    prueba3d_iniciar(jugador.x, jugador.z);   // PRUEBA: modelo .obj
     int en_carro = -1;
     int hablando = -1;
     int oferta = 0;                        // 1 mientras un NPC ofrece una misión
@@ -260,6 +262,7 @@ int main(void) {
         reloj_actualizar();
         mision_actualizar(en_carro >= 0 ? jugador.x : jugador.x, jugador.z, en_carro >= 0);
         historia_actualizar(jugador.x, jugador.z, en_carro >= 0);
+        prueba3d_actualizar();
         vehiculos_ia(jugador.x, jugador.z, en_carro);
         vehiculos_pasivos(en_carro >= 0 ? en_carro : (anim > 0 ? anim_n : -1));
         if (en_carro < 0) camara.sin_choque = 0;
@@ -374,6 +377,7 @@ int main(void) {
         // 2) Lo que tiene volumen, con profundidad.
         glEnable(GL_DEPTH_TEST);
         ciudad_dibujar(fx, fz, camara.giro);   // edificios, árboles y lugares con modelo
+        prueba3d_dibujar();                    // PRUEBA: trofeo .obj
         frontera_dibujar(fx, fz);
         vehiculos_dibujar(fx, fz);
         npcs_dibujar(fx, fz);

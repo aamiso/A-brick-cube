@@ -1,0 +1,9 @@
+# Trofeo del Gran Premio (modelo de prueba)
+newmtl oro
+Kd 0.95 0.74 0.18
+newmtl madera
+Kd 0.36 0.22 0.13
+newmtl placa
+Kd 0.85 0.85 0.88
+newmtl rojo
+Kd 0.85 0.12 0.12

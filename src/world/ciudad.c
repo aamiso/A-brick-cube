@@ -1,3 +1,4 @@
+#include "world/prueba3d.h"
 #include "world/ciudad.h"
 #include "world/lugares.h"
 #include "engine/cubo.h"
@@ -659,7 +660,7 @@ int ciudad_choca_y(float x, float z, float radio, float y) {
     return lugares_choca_y(x, z, radio, y);
 }
 
-int ciudad_choca(float x, float z, float radio) { return ciudad_choca_y(x, z, radio, 0.0f); }
+int ciudad_choca(float x, float z, float radio) { return ciudad_choca_y(x, z, radio, 0.0f) || prueba3d_choca(x, z, radio); }
 
 float ciudad_piso(float x, float z, float radio, float y) { return lugares_piso(x, z, radio, y); }
 

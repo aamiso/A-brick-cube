@@ -53,6 +53,14 @@ void malla_quad(Malla *m, const float *a, const float *b, const float *c, const 
     punto(m, a, R, G, B); punto(m, c, R, G, B); punto(m, d, R, G, B);
 }
 
+void malla_tri(Malla *m, const float *a, const float *b, const float *c,
+               const float *ca, const float *cb, const float *cc) {
+    if (!reservar(m, 3)) return;
+    punto(m, a, a_byte(ca[0]), a_byte(ca[1]), a_byte(ca[2]));
+    punto(m, b, a_byte(cb[0]), a_byte(cb[1]), a_byte(cb[2]));
+    punto(m, c, a_byte(cc[0]), a_byte(cc[1]), a_byte(cc[2]));
+}
+
 void malla_tapa(Malla *m, float x, float y, float z, float sx, float sz,
                 float r, float g, float bl) {
     float x0 = x - sx * 0.5f, x1 = x + sx * 0.5f, z0 = z - sz * 0.5f, z1 = z + sz * 0.5f;
