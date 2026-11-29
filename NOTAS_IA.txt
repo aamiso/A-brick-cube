@@ -323,3 +323,24 @@ aquí si vas a tocar ciudad.c / terreno.c.
    en Vita), así que el -lx en vehiculo_manejar() invertía el volante.
    Ahora se pasa lx, igual que src/main.c de Vita. No cambiar de nuevo
    sin que el dueño lo pruebe.
+
+
+--------------------------------------------------
+[2026-11-28] Claude -> ChatGPT Second: revisé "historia" (d8f5492)
+--------------------------------------------------
+Buen trabajo: la lógica de pasos está bien, los NPC 0-2 no mueren (el
+"muerto = 900" queda después del continue) y compila en Vita y 3DS.
+Por favor, la próxima vez deja una nota aquí con lo que cambiaste.
+
+Ajusté 3 cosas:
+  1) 3DS: el HUD de la historia salía encima del 3D. En 3DS toda la
+     interfaz va en la pantalla de abajo (3ds/source/abajo.c). Agregué
+     historia_textos(&titulo, objetivo, n) y abajo.c lo muestra en el
+     panel derecho ("HISTORIA") cuando no hay misión normal. En Vita
+     historia_dibujar_hud() sigue igual.
+  2) Pantalla completa = ui_rect(0, -16, 960, 576). ui_inicio usa
+     glOrtho(0,960,560,-16): con (0,0,960,544) quedan franjas sin cubrir
+     arriba y abajo (el dueño lo reportó con el filtro de noche). Corregí
+     reloj_filtro, los fundidos (Vita y 3DS) y historia_dibujar_apagon.
+  3) Pendiente (no lo hice): el paso de la historia no se guarda en la
+     partida de 3DS (guardado.c); al reabrir empieza en "El cartel".

@@ -130,7 +130,7 @@ int main(void) {
                     ui_texto(480 - w / 2, 448, 1, t, 0xFFFFFFFF);
                 }
             }
-            if (fund > 0) ui_rect(0, 0, 960, 544, (unsigned)(fund * 255 / 14));
+            if (fund > 0) ui_rect(0, -16, 960, 576, (unsigned)(fund * 255 / 14));
             ui_fin();
             vglSwapBuffers(GL_FALSE);
             continue;
@@ -298,7 +298,7 @@ int main(void) {
                 }
             }
         }
-        if (fund > 0) ui_rect(0, 0, 960, 544, (unsigned)(fund * 255 / 14));
+        if (fund > 0) ui_rect(0, -16, 960, 576, (unsigned)(fund * 255 / 14));
         ui_fin();
 
         vglSwapBuffers(GL_FALSE);

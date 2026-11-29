@@ -76,8 +76,9 @@ void historia_actualizar(float x, float z, int en_carro) {
     }
 }
 
-void historia_dibujar_hud(void) {
-    if (!historia_activa()) return;
+// Título y objetivo del paso actual (0 si la historia terminó)
+int historia_textos(const char **titulo_out, char *objetivo_out, int n) {
+    if (!historia_activa()) return 0;
     const char *titulo = "", *objetivo = "";
     char tiempo[56];
     switch (paso) {
@@ -89,8 +90,16 @@ void historia_dibujar_hud(void) {
             objetivo = tiempo; break;
         case H_APAGON: titulo = "Apagón"; objetivo = "Habla con Vera Cruz"; break;
         case H_BANDERA: titulo = "Bandera roja"; objetivo = "Habla con Mara Solís"; break;
-        default: return;
+        default: return 0;
     }
+    *titulo_out = titulo;
+    snprintf(objetivo_out, (size_t)n, "%s", objetivo);
+    return 1;
+}
+
+void historia_dibujar_hud(void) {
+    const char *titulo; char objetivo[64];
+    if (!historia_textos(&titulo, objetivo, sizeof(objetivo))) return;
     ui_rect(14, 84, 440, 56, 0x000000B4);
     ui_texto(26, 91, 1, titulo, 0xFFE860FF);
     ui_texto(26, 115, 1, objetivo, 0xFFFFFFFF);
@@ -102,5 +111,5 @@ void historia_dibujar_apagon(void) {
     int alpha = transcurridos < 12 ? transcurridos * 13 : (apag_frames > 12 ? 156 : apag_frames * 13);
     if (alpha < 0) alpha = 0;
     if (alpha > 156) alpha = 156;
-    ui_rect(0, 0, 960, 544, (unsigned)alpha);
+    ui_rect(0, -16, 960, 576, (unsigned)alpha);   // el lienzo va de y=-16 a 560
 }

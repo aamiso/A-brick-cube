@@ -18,10 +18,12 @@ void reloj_cielo(float *r, float *g, float *b) {
     *r = cr + (0.95f - cr) * ocaso; *g = cg + (0.50f - cg) * ocaso; *b = cb + (0.30f - cb) * ocaso;
 }
 
+// Cubre toda la pantalla: el lienzo de ui_inicio va de y=-16 a y=560 (no 0..544),
+// si no quedan franjas sin filtro arriba y abajo.
 void reloj_filtro(void) {
     float s = sol(), luz = suave(-0.15f, 0.25f, s);
     int a = (int)((1.0f - luz) * 150.0f);
-    if (a > 0) ui_rect(0, 0, 960, 544, 0x0a1040u << 8 | (unsigned)a);
+    if (a > 0) ui_rect(0, -16, 960, 576, 0x0a1040u << 8 | (unsigned)a);
     int o = (int)(expf(-(s / 0.2f) * (s / 0.2f)) * 45.0f);
-    if (o > 0) ui_rect(0, 0, 960, 544, 0xff7a30u << 8 | (unsigned)o);
+    if (o > 0) ui_rect(0, -16, 960, 576, 0xff7a30u << 8 | (unsigned)o);
 }

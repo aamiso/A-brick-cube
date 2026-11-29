@@ -16,6 +16,7 @@
 #include "ui/dialogo.h"
 #include "world/reloj.h"
 #include "world/misiones.h"
+#include "world/historia.h"
 #include <stdio.h>
 
 #define FONDO   0x1b1f27FF
@@ -76,6 +77,10 @@ void abajo_dibujar(const EstadoAbajo *e) {
         caja_texto(cx + 6, MINI_Y + 24, cw - 12, tit, BLANCO, 4);
         mision_estado(t, sizeof(t));
         caja_texto(cx + 6, MINI_Y + 90, cw - 12, t, BLANCO, 2);
+    } else if (historia_textos(&tit, t, sizeof(t))) {
+        ui_texto(cx + 6, MINI_Y + 6, 1, "HISTORIA", AMARILLO);
+        caja_texto(cx + 6, MINI_Y + 24, cw - 12, tit, BLANCO, 2);
+        caja_texto(cx + 6, MINI_Y + 58, cw - 12, t, BLANCO, 5);
     } else {
         ui_texto(cx + 6, MINI_Y + 6, 1, "Sin misión", GRIS);
         caja_texto(cx + 6, MINI_Y + 26, cw - 12, "Habla con la gente (B) para conseguir trabajos.", GRIS, 4);

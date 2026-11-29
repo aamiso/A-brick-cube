@@ -234,7 +234,7 @@ int main(void) {
             jugador_dibujar(&jugador);
             cubo_desactivar();
             ui_inicio();
-            if (fund > 0) ui_rect(0, 0, 960, 544, (unsigned)(fund * 255 / 14));
+            if (fund > 0) ui_rect(0, -16, 960, 576, (unsigned)(fund * 255 / 14));
             ui_fin();
             if (pide_guardar) { guardar_msg = "Sal a la calle para guardar."; guardar_ok = 0; guardar_t = 150; }
             {
@@ -386,9 +386,8 @@ int main(void) {
         // 3) Arriba: solo el filtro de noche y el fundido
         ui_inicio();
         reloj_filtro();                                       // noche / atardecer
-        historia_dibujar_apagon();
-        historia_dibujar_hud();
-        if (fund > 0) ui_rect(0, 0, 960, 544, (unsigned)(fund * 255 / 14));
+        historia_dibujar_apagon();                            // (el objetivo de la historia va abajo, en abajo.c)
+        if (fund > 0) ui_rect(0, -16, 960, 576, (unsigned)(fund * 255 / 14));
         ui_fin();
 
         // 4) Guardar partida (solo a pie, en la calle y sin conversación)
